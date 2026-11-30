@@ -34,5 +34,6 @@
 
 ## Potential rules
 
+- [1] A term may be reused in another module when it means literally the same thing there: the mail server's `delivery` module and its `archive` module each call the task that empties their waiting messages a `Drain`, rather than one of them being renamed `EmptyArchive`. It narrows "A new name doesn't reuse a term the project already gives another meaning".
 - [1] Work ruled out of an effort's scope is detached from it and left open, not closed: unparent the ticket from the map and keep it for later.
 - [4] An exclusion covers only the kind of thing the user named; when it lands on a list that mixes kinds, split the list and say back which part goes: "no metrics in v1" for a crash report's fields moved out the CPU and memory figures, not the build number or the stack trace.

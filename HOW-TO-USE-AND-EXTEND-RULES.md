@@ -39,13 +39,13 @@ A shared file is **synthetic**, so it can be shared under any NDA: every example
 
 ## Adding the rules to a project
 
-This repository is no submodule of the project: each person clones it beside the project, and an `AGENTS.local.md`, which git ignores, points at the clone.
+This repository is no submodule of the project: each person clones it once, beside their projects, and each project's `AGENTS.local.md`, which git ignores, points at the clone.
 
-1. Clone this repository into a folder beside the project, `../<project>_locals/rules` in the lines below.
+1. Clone this repository beside the project, as `../rules`, unless another project's setup already has.
 2. Create `AGENTS.local.md` at the project's root, opening with:
 
    ```
-   Before any work, read and follow ../<project>_locals/rules/AGENTS.md, a path relative to this file.
+   Before any work, read and follow ../rules/AGENTS.md, a path relative to this file.
    ```
 
    The project's potential rules follow under `## Potential rules`.

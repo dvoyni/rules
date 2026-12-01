@@ -1,6 +1,6 @@
 # Rules: how to use and extend them
 
-A project's own rules live in its `AGENTS.md` files, beside the code they govern. Where a project rule and a shared rule disagree, the project rule wins.
+A project's own rules live in its `AGENTS.md` files, beside the code they govern, and its potential rules in the `AGENTS.local.md` at its root, which git ignores. Where a project rule and a shared rule disagree, the project rule wins.
 
 ## Using the rules
 
@@ -21,15 +21,15 @@ An opposing rule is a lesson of its own: add it at `[1]` right below the rule it
 
 A user correcting how you worked is a **lesson**. Record every one:
 
-1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the file it belongs to.
-2. **Same correction again:** promote it. Move it into the file's rules, without its counter, and out of `## Potential rules`.
+1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the file it belongs to; one for a single project goes in that project's `AGENTS.local.md`, never in an `AGENTS.md`.
+2. **Same correction again:** promote it. Move it into the file's rules, without its counter, and out of `## Potential rules`; a project's moves from `AGENTS.local.md` to the `AGENTS.md` nearest the code it governs, without its correction.
 3. **Confirmed or dropped:** when the user confirms a potential rule you applied, promote it; when they drop it, delete it.
 
 A user stating a rule outright ("always", "from now on", "never") makes it a rule at once.
 
 Place each rule by how far it reaches:
 
-- only this project → the project's `AGENTS.md` nearest the code it governs
+- only this project → the project's `AGENTS.md` nearest the code it governs; while potential, the root's `AGENTS.local.md`, under a `### <path>/AGENTS.md` heading when that nearest file is not the root's
 - every project in one language → `<LANGUAGE>-RULES.md`, created when the first such rule arrives
 - every project → `GENERAL-RULES.md`
 
@@ -39,10 +39,27 @@ A shared file is **synthetic**, so it can be shared under any NDA: every example
 
 ## Adding the rules to a project
 
-Add this repository as a git submodule, at `rules/` in the lines below, and point the project's root `AGENTS.md`, which every agent reads, at this folder's:
+This repository is no submodule of the project: each person clones it beside the project, and an `AGENTS.local.md`, which git ignores, points at the clone.
 
-```
-Before any work, read and follow rules/AGENTS.md.
-```
+1. Clone this repository into a folder beside the project, `../<project>_locals/rules` in the lines below.
+2. Create `AGENTS.local.md` at the project's root, opening with:
 
-The rules are agent-agnostic: they live in `AGENTS.md` files and the files those name, never in a file of one agent's own, such as a `CLAUDE.md`, not even one that only points at them.
+   ```
+   Before any work, read and follow ../<project>_locals/rules/AGENTS.md, a path relative to this file.
+   ```
+
+   The project's potential rules follow under `## Potential rules`.
+3. Add it to the project's `.gitignore`:
+
+   ```
+   /AGENTS.local.md
+   ```
+4. Point the project's root `AGENTS.md`, which every agent reads, at it:
+
+   ```
+   Before any work, if there is an `AGENTS.local.md` beside this file, read and follow it. In a git worktree, where what git ignores is missing, look for it at the root of the main checkout, the first that `git worktree list` names.
+   ```
+
+Git keeps no copy of `AGENTS.local.md`: each machine's checkout has its own, with its own counters. A session in a git worktree reads and edits the main checkout's.
+
+The rules are agent-agnostic: they live in `AGENTS.md` and `AGENTS.local.md` files and the files those name, never in a file of one agent's own, such as a `CLAUDE.md`, not even one that only points at them.

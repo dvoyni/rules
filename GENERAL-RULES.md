@@ -31,9 +31,3 @@
 - A ticket's size budget, such as about 200 changed lines, is a recommendation: a feature that needs more may take more, but tickets are kept as granular as the work allows.
 - A context's glossary is written while its design is mapped, even before its module exists: create `<module>/CONTEXT.md` and its line in `CONTEXT-MAP.md` as soon as a term is settled.
 - A check the user performs by hand is given as numbered steps, each saying what to do and what should appear, and whatever it opens waits long enough to read them first: "1. Open the settings page. 2. Switch the language to French: the File menu should read `Fichier`", with the page opening 20 seconds later.
-
-## Potential rules
-
-- [1] A term may be reused in another module when it means literally the same thing there: the mail server's `delivery` module and its `archive` module each call the task that empties their waiting messages a `Drain`, rather than one of them being renamed `EmptyArchive`. It narrows "A new name doesn't reuse a term the project already gives another meaning".
-- [1] Work ruled out of an effort's scope is detached from it and left open, not closed: unparent the ticket from the map and keep it for later.
-- [4] An exclusion covers only the kind of thing the user named; when it lands on a list that mixes kinds, split the list and say back which part goes: "no metrics in v1" for a crash report's fields moved out the CPU and memory figures, not the build number or the stack trace.

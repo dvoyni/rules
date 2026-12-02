@@ -1,6 +1,6 @@
 # Rules: how to use and extend them
 
-A project's own rules live in its `AGENTS.md` files, beside the code they govern, and its potential rules in the `AGENTS.local.md` at its root, which git ignores. Where a project rule and a shared rule disagree, the project rule wins.
+A project's own rules live in its `AGENTS.md` files, beside the code they govern, and its potential rules in the `AGENTS.local.md` at its root, which git ignores. The shared rules live in this folder's `*-RULES.md` files, and their potential rules in this folder's own `AGENTS.local.md`, which git ignores too, each under a heading naming the file it would join: `### GENERAL-RULES.md`, `### GO-RULES.md`. Where a project rule and a shared rule disagree, the project rule wins.
 
 ## Using the rules
 
@@ -21,8 +21,8 @@ An opposing rule is a lesson of its own: add it at `[1]` right below the rule it
 
 A user correcting how you worked is a **lesson**. Record every one:
 
-1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the file it belongs to; one for a single project goes in that project's `AGENTS.local.md`, never in an `AGENTS.md`.
-2. **Same correction again:** promote it. Move it into the file's rules, without its counter, and out of `## Potential rules`; a project's moves from `AGENTS.local.md` to the `AGENTS.md` nearest the code it governs, without its correction.
+1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the `AGENTS.local.md` it belongs to: a shared one in this folder's, under the heading of the rules file it would join; one for a single project in that project's, never in an `AGENTS.md`.
+2. **Same correction again:** promote it. Move it out of `AGENTS.local.md`, without its counter, into the rules of the file it would join: a shared one into the rules file its heading names; a project's into the `AGENTS.md` nearest the code it governs, without its correction.
 3. **Confirmed or dropped:** when the user confirms a potential rule you applied, promote it; when they drop it, delete it.
 
 A user stating a rule outright ("always", "from now on", "never") makes it a rule at once.
@@ -30,12 +30,12 @@ A user stating a rule outright ("always", "from now on", "never") makes it a rul
 Place each rule by how far it reaches:
 
 - only this project → the project's `AGENTS.md` nearest the code it governs; while potential, the root's `AGENTS.local.md`, under a `### <path>/AGENTS.md` heading when that nearest file is not the root's
-- every project in one language → `<LANGUAGE>-RULES.md`, created when the first such rule arrives
-- every project → `GENERAL-RULES.md`
+- every project in one language → `<LANGUAGE>-RULES.md`, created when the first such rule is promoted; while potential, this folder's `AGENTS.local.md`, under a `### <LANGUAGE>-RULES.md` heading
+- every project → `GENERAL-RULES.md`; while potential, this folder's `AGENTS.local.md`, under `### GENERAL-RULES.md`
 
 Write a rule as the behaviour to follow, with a short example when one makes it sharper. In a project's own file, the example comes from the project's code, and a potential rule ends with the correction that taught it: `(Taught when ...)`.
 
-A shared file is **synthetic**, so it can be shared under any NDA: every example, name and story in it, and in its repository's commit messages, is invented. Carry a lesson into it with an example made up for it, in a domain such as a bookshop or a mail server, and leave out the correction that taught it. A change to a shared file is committed in this folder's own repository.
+A shared file is **synthetic**, so it can be shared under any NDA: every example, name and story in it, and in its repository's commit messages, is invented. Carry a lesson into it with an example made up for it, in a domain such as a bookshop or a mail server, and leave out the correction that taught it. A potential rule in this folder's `AGENTS.local.md` is written the same way, though it never leaves the machine, so promoting it is only a move. A change to a shared file is committed in this folder's own repository.
 
 ## Adding the rules to a project
 
@@ -60,6 +60,6 @@ This repository is no submodule of the project: each person clones it once, besi
    Before any work, if there is an `AGENTS.local.md` beside this file, read and follow it. In a git worktree, where what git ignores is missing, look for it at the root of the main checkout, the first that `git worktree list` names.
    ```
 
-Git keeps no copy of `AGENTS.local.md`: each machine's checkout has its own, with its own counters. A session in a git worktree reads and edits the main checkout's.
+Git keeps no copy of either `AGENTS.local.md`, the project's or this folder's: each machine has its own, with its own counters, and the shared potential rules count across every project that uses this clone. A session in a git worktree reads and edits the main checkout's.
 
 The rules are agent-agnostic: they live in `AGENTS.md` and `AGENTS.local.md` files and the files those name, never in a file of one agent's own, such as a `CLAUDE.md`, not even one that only points at them.

@@ -1,6 +1,6 @@
 # Rules: how to use and extend them
 
-A project's own rules live in its `AGENTS.md` files, beside the code they govern, and its potential rules in the `AGENTS.local.md` at its root, which git ignores. The shared rules live in this folder's `*-RULES.md` files, and their potential rules in this folder's own `AGENTS.local.md`, which git ignores too, each under a heading naming the file it would join: `### GENERAL-RULES.md`, `### GO-RULES.md`. Where a project rule and a shared rule disagree, the project rule wins.
+A project's own rules live in its `AGENT-RULES.md` files, each beside the `AGENTS.md` nearest the code they govern, which names it, and its potential rules in the `AGENTS.local.md` at its root, which git ignores. The shared rules live in this folder's `*-RULES.md` files, and their potential rules in this folder's own `AGENTS.local.md`, which git ignores too, each under a heading naming the file it would join: `### GENERAL-RULES.md`, `### GO-RULES.md`. Where a project rule and a shared rule disagree, the project rule wins.
 
 ## Using the rules
 
@@ -21,17 +21,25 @@ An opposing rule is a lesson of its own: add it at `[1]` right below the rule it
 
 A user correcting how you worked is a **lesson**. Record every one:
 
-1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the `AGENTS.local.md` it belongs to: a shared one in this folder's, under the heading of the rules file it would join; one for a single project in that project's, never in an `AGENTS.md`.
-2. **Same correction again:** promote it. Move it out of `AGENTS.local.md`, without its counter, into the rules of the file it would join: a shared one into the rules file its heading names; a project's into the `AGENTS.md` nearest the code it governs, without its correction.
+1. **First correction:** add it as a potential rule at `[1]`, one line under `## Potential rules` in the `AGENTS.local.md` it belongs to: a shared one in this folder's, under the heading of the rules file it would join; one for a single project in that project's, never in an `AGENTS.md` or `AGENT-RULES.md`.
+2. **Same correction again:** promote it. Move it out of `AGENTS.local.md`, without its counter, into the rules of the file it would join: a shared one into the rules file its heading names; a project's into the `AGENT-RULES.md` beside the `AGENTS.md` nearest the code it governs, without its correction.
 3. **Confirmed or dropped:** when the user confirms a potential rule you applied, promote it; when they drop it, delete it.
 
 A user stating a rule outright ("always", "from now on", "never") makes it a rule at once.
 
 Place each rule by how far it reaches:
 
-- only this project → the project's `AGENTS.md` nearest the code it governs; while potential, the root's `AGENTS.local.md`, under a `### <path>/AGENTS.md` heading when that nearest file is not the root's
+- only this project → the project's `AGENT-RULES.md` beside the `AGENTS.md` nearest the code it governs; while potential, the root's `AGENTS.local.md`, under a `### <path>/AGENT-RULES.md` heading when that file is not the root's
 - every project in one language → `<LANGUAGE>-RULES.md`, created when the first such rule is promoted; while potential, this folder's `AGENTS.local.md`, under a `### <LANGUAGE>-RULES.md` heading
 - every project → `GENERAL-RULES.md`; while potential, this folder's `AGENTS.local.md`, under `### GENERAL-RULES.md`
+
+A project's `AGENT-RULES.md` is created when the first rule arrives in it, and the `AGENTS.md` beside it gets a line naming it, so every agent that reads the one reads the other:
+
+```
+Read and follow `AGENT-RULES.md`, beside this file: this folder's rules.
+```
+
+An `AGENTS.md` keeps what tells an agent about the code: what it is, where things live, how to build and test it. The behaviour a user taught goes in `AGENT-RULES.md`.
 
 Write a rule as the behaviour to follow, with a short example when one makes it sharper. In a project's own file, the example comes from the project's code, and a potential rule ends with the correction that taught it: `(Taught when ...)`.
 
